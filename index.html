@@ -316,6 +316,16 @@ color:var(--ink);box-shadow:var(--shadow);
 }
 .shop-btn:hover{background:var(--sky-soft)}
 .shop-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.email-copy-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:8px;padding:9px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.email-copy-address{flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.email-copy-address>span:first-child{font-size:.75rem;color:var(--ink-soft)}
+.email-address{font-size:.88rem;color:var(--ink);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;letter-spacing:0}
+.email-copy-btn{flex:0 0 auto;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);color:var(--ink);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.email-copy-btn:hover{background:var(--sky-soft)}
+.email-copy-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.email-copy-status{flex:1 0 100%;font-size:.8rem;color:var(--gold);font-weight:700}
+.email-copy-status:empty{display:none}
+@media (max-width:360px){.email-copy-address{flex-basis:150px}.email-copy-row{padding:8px;gap:6px}.email-copy-btn{padding:8px 10px}}
 .shop-btn b{font-size:.95rem;letter-spacing:.04em;line-height:1.4}
 .shop-btn span{font-size:.78rem;color:var(--ink-soft);line-height:1.45}
 .shop-btn.gold{background:linear-gradient(135deg,#f3d68b,#dfae4e);color:#241a04;border-color:transparent}
@@ -662,9 +672,10 @@ html{scroll-behavior:auto}
 <h3 class="order-cta-title">ご依頼はこちらから</h3>
 <div class="shop-grid req-grid">
 <div class="shop-btn"><b>Googleフォームで依頼</b><span class="soon">準備中</span></div>
-<a class="shop-btn" href="mailto:stellar.state.yokaze@gmail.com"><b>メールで依頼</b></a>
+<a class="shop-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=stellar.state.yokaze%40gmail.com" target="_blank" rel="noopener noreferrer"><b>Gmailで依頼する</b></a>
 <a class="shop-btn" href="https://x.com/stellar_state?s=11" target="_blank" rel="noopener noreferrer"><b>XのDMで依頼</b></a>
 </div>
+<div class="email-copy-row"><div class="email-copy-address"><span>メールアドレス</span><span class="email-address">stellar.state.yokaze@gmail.com</span></div><button class="email-copy-btn" type="button" aria-label="メールアドレスをコピー">コピー</button><span class="email-copy-status" role="status"></span></div>
 </section>
 
 <!-- LINKS (top view; all URLs not set yet, so placeholders) -->
@@ -862,9 +873,10 @@ html{scroll-behavior:auto}
 <h3 style="margin:12px 0 6px;font-size:1rem">ご依頼の窓口</h3>
 <div class="shop-grid req-grid">
 <div class="shop-btn"><b>Googleフォームで依頼</b><span class="soon">準備中</span></div>
-<a class="shop-btn" href="mailto:stellar.state.yokaze@gmail.com"><b>メールで依頼</b></a>
+<a class="shop-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=stellar.state.yokaze%40gmail.com" target="_blank" rel="noopener noreferrer"><b>Gmailで依頼する</b></a>
 <a class="shop-btn" href="https://x.com/stellar_state?s=11" target="_blank" rel="noopener noreferrer"><b>XのDMで依頼</b></a>
 </div>
+<div class="email-copy-row"><div class="email-copy-address"><span>メールアドレス</span><span class="email-address">stellar.state.yokaze@gmail.com</span></div><button class="email-copy-btn" type="button" aria-label="メールアドレスをコピー">コピー</button><span class="email-copy-status" role="status"></span></div>
 
 <div class="builder" style="margin-top:12px">
 <div class="grid">
@@ -1120,6 +1132,22 @@ document.body.removeChild(ta);
 return ok;
 } catch(e){ return false;}
 }
+
+/* --- email address copy --- */
+document.querySelectorAll('.email-copy-row').forEach(function(row){
+var btn = row.querySelector('.email-copy-btn');
+var address = row.querySelector('.email-address');
+var status = row.querySelector('.email-copy-status');
+btn.addEventListener('click', function(){
+var text = address.textContent.trim();
+function done(){ status.textContent = 'メールアドレスをコピーしました。'; }
+function fail(){ status.textContent = 'コピーできませんでした。アドレスを選択してコピーしてください。'; }
+function fallback(){ fallbackCopy(text) ? done() : fail(); }
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, fallback);
+} else { fallback(); }
+});
+});
 
 /* --- overlay menu --- */
 var menuBtn = document.getElementById('menu-btn');
