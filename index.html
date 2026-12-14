@@ -104,8 +104,15 @@ transition:background .18s ease,border-color .18s ease,transform .12s ease;
 .menu-btn[aria-expanded="true"] .menu-icon span:nth-child(1){top:7.5px;transform:rotate(45deg)}
 .menu-btn[aria-expanded="true"] .menu-icon span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded="true"] .menu-icon span:nth-child(3){top:7.5px;transform:rotate(-45deg)}
-.topnav-hint{margin-left:auto;font-size:.78rem;letter-spacing:.14em;color:var(--star-soft);white-space:nowrap}
-@media (max-width:560px){.topnav-hint{display:none}.brand{font-size:.92rem;letter-spacing:.03em}.brand small{font-size:.55rem;letter-spacing:.22em}}
+.brand{flex:1 1 auto;min-width:0;white-space:normal}
+.home-btn{flex:0 0 auto;width:52px;height:52px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid rgba(233,201,121,.55);border-radius:14px;color:var(--gold-bright);background:rgba(16,28,63,.55);text-decoration:none;font-family:var(--font-latin);font-size:.7rem;letter-spacing:.08em;line-height:1;transition:background .18s ease,border-color .18s ease,transform .12s ease}
+.home-btn svg{width:21px;height:21px;display:block}
+.home-btn:hover{background:rgba(47,95,208,.28);border-color:var(--gold-bright)}
+.home-btn:active{transform:scale(.97)}
+.home-btn:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+@media (max-width:760px){.home-btn{width:48px;height:48px;border-radius:13px}}
+@media (max-width:560px){.topnav .wrap{padding-left:12px;padding-right:12px;gap:8px}.brand{font-size:.92rem;letter-spacing:.03em}.brand small{font-size:.55rem;letter-spacing:.12em;overflow-wrap:anywhere}.home-btn{width:48px;height:48px}}
+@media (max-width:360px){.brand{font-size:.84rem}.brand small{letter-spacing:.04em}.topnav .wrap{padding-left:8px;padding-right:8px;gap:6px}}
 /* overlay menu */
 .menu-backdrop{
 position:fixed;inset:0;z-index:55;background:rgba(3,6,16,.42);
@@ -576,7 +583,7 @@ section{padding-top:12px}
 }
 @media (prefers-reduced-motion: reduce){
 html{scroll-behavior:auto}
-.btn,.menu-btn,.menu-overlay,.menu-backdrop,.menu-icon span,.acc-chev{transition:none}
+.btn,.menu-btn,.home-btn,.menu-overlay,.menu-backdrop,.menu-icon span,.acc-chev{transition:none}
 .first-star,.first-star .fs-halo{animation:none}
 }
 </style>
@@ -589,7 +596,7 @@ html{scroll-behavior:auto}
 <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
 </button>
 <a class="brand" href="#top"><span><span class="nb">ステラーステイト</span> <span class="dot">／</span> <span class="nb">夜風流星</span><small>STELLAR STATE ／ YOKAZE RYUSEI</small></span></a>
-<span class="topnav-hint" aria-hidden="true">MENU</span>
+<a class="home-btn" href="#top" id="home-btn" aria-label="ホームへ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v12h5v-7h3v7h5V9"/></svg><span>HOME</span></a>
 </div>
 </header>
 
@@ -1136,6 +1143,8 @@ menuBtn.focus({ preventScroll: true });
 }
 if (menuBtn && menuOverlay && menuBackdrop){
 menuBtn.addEventListener('click', function(){ setMenu(!menuOpen); });
+var homeBtn = document.getElementById('home-btn');
+if (homeBtn) homeBtn.addEventListener('click', function(){ if (menuOpen) { setMenu(false); homeBtn.focus({ preventScroll: true }); } });
 menuBackdrop.addEventListener('click', function(){ setMenu(false); });
 document.addEventListener('keydown', function(e){
 if (e.key === 'Escape' && menuOpen) setMenu(false);
