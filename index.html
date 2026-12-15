@@ -482,6 +482,14 @@ font-size:.72rem;font-weight:900;padding:3px 12px;border-radius:999px;letter-spa
 @media(max-width:560px){.mix-package{padding:14px}.mix-package-items{gap:6px 8px}.mix-package-extra p,.mix-package-notes p{font-size:.86rem}}
 @media(max-width:360px){.mix-package-items{grid-template-columns:1fr}}
 
+.mix-options h3{margin:0 0 8px;font-size:1rem;color:var(--gold)}
+.mix-options h3:not(:first-child){margin-top:18px}
+.mix-option-list{margin:0;padding:0}
+.mix-option-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.mix-option-row dt{flex:1;min-width:0;overflow-wrap:anywhere}
+.mix-option-row dd{margin:0;flex:0 0 auto;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mix-options .note{margin:8px 0 0}
+@media(max-width:560px){.mix-options .acc-title{white-space:normal}.mix-option-row{font-size:.86rem;gap:8px}}
 /* voice */
 .voice-grid{display:grid;grid-template-columns:1.15fr.85fr;gap:14px;align-items:start}
 .genre-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -821,6 +829,31 @@ html{scroll-behavior:auto}
 <p>完成作品につきましては、こちらの完成サンプルに使用させていただく場合がございます。その際は事前にご相談させていただきます。</p>
 </div>
 </div>
+<details class="acc mix-options">
+<summary><span class="acc-title">追加オプションを見る</span><span class="acc-sum">追加料金の目安・お急ぎ納品</span><span class="acc-chev" aria-hidden="true"></span></summary>
+<div class="acc-body">
+<h3>追加オプション料金の目安</h3>
+<dl class="mix-option-list">
+<div class="mix-option-row"><dt>ハモリ生成（1パート）</dt><dd>+1,000円〜</dd></div>
+<div class="mix-option-row"><dt>トラック追加（1トラック）</dt><dd>+1,000円〜</dd></div>
+<div class="mix-option-row"><dt>詳細ピッチ補正</dt><dd>+2,000円〜</dd></div>
+<div class="mix-option-row"><dt>特殊エフェクト加工（ケロケロ・ラジオボイスなど）</dt><dd>+1,000円〜</dd></div>
+<div class="mix-option-row"><dt>カットアップ</dt><dd>+3,000円〜</dd></div>
+<div class="mix-option-row"><dt>コラボMIX（1人追加）</dt><dd>+3,000円〜</dd></div>
+<div class="mix-option-row"><dt>動画エンコード</dt><dd>+1,000円</dd></div>
+<div class="mix-option-row"><dt>追加修正（1回）</dt><dd>+500円</dd></div>
+</dl>
+<h3>お急ぎ納品の目安</h3>
+<dl class="mix-option-list">
+<div class="mix-option-row"><dt>5日以内</dt><dd>+1,500円〜</dd></div>
+<div class="mix-option-row"><dt>3日以内</dt><dd>+3,000円〜</dd></div>
+<div class="mix-option-row"><dt>2日以内</dt><dd>+5,000円〜</dd></div>
+<div class="mix-option-row"><dt>24時間以内</dt><dd>要相談</dd></div>
+</dl>
+<p class="note">※上記は追加料金の目安です。音源の状態・作業内容・受付状況により、金額や納期が変動する場合がございます。</p>
+<p class="note">※お急ぎ納品は音源確認後からの日数を目安とし、対応できない場合もございます。正式な料金・納期は音源確認後にご案内いたします。</p>
+</div>
+</details>
 </section>
 
 <!-- VOICE -->
@@ -869,6 +902,13 @@ html{scroll-behavior:auto}
 <h4>収録料金</h4>
 <p class="mix-package-lead">基本料金：1文字1円 ／ 最低料金：500円</p>
 <p class="mix-package-note">※例えば、10文字のご依頼でも最低料金の500円となりますので、ご了承ください。</p>
+</div>
+<div class="mix-package-extra">
+<h4>納期・修正</h4>
+<div class="cond-grid">
+<div class="cond"><b>納期</b><span>1週間〜</span></div>
+<div class="cond"><b>修正</b><span>1回まで無料</span></div>
+</div>
 </div>
 <div class="mix-package-extra">
 <h4>商用利用・クレジット表記</h4>
