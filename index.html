@@ -342,7 +342,7 @@ color:var(--ink);box-shadow:var(--shadow);
 .order-cta-title{font-family:var(--font-mincho);font-weight:800;font-feature-settings:"palt" 1;font-size:1.12rem;letter-spacing:.05em;margin:16px 0 8px;line-height:1.4}
 @media (max-width:760px){.shop-grid{grid-template-columns:1fr}.price-grid{grid-template-columns:1fr 1fr}.req-grid{grid-template-columns:repeat(3,1fr)}.req-grid .shop-btn{padding:8px 9px;min-height:52px}.req-grid .shop-btn span:not(.soon){display:none}.req-grid .shop-btn b{font-size:.84rem;line-height:1.35}.price-grid .shop-btn b{font-size:.88rem}}
 
-/* news sits very quietly at the very foot of the top view — an empty double square frame holding only the heading label */
+/* News frame */
 section#news{padding-top:18px}
 section#news .news-frame{
 border:1px solid var(--line);
@@ -352,7 +352,9 @@ margin:4px;
 padding:10px 14px 18px;
 min-height:64px;
 }
-section#news .sec-head{margin-bottom:0}
+section#news .sec-head{margin-bottom:10px}
+#news .news-list li:last-child{border-bottom:0;padding-bottom:0}
+#news .news-list p{min-width:min(100%,220px);font-size:.9rem}
 section#news .sec-head .en{font-size:.54rem;letter-spacing:.3em;margin-bottom:2px}
 section#news .sec-head .en::before{content:none}
 section#news .sec-head h2{font-size:.82rem;letter-spacing:.04em}
@@ -723,13 +725,16 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<!-- NEWS (foot of the top view: heading label only, inside an empty double square frame) -->
+<!-- NEWS -->
 <section id="news" data-view="top">
 <div class="news-frame">
 <div class="sec-head">
 <p class="en">News</p>
 <h2>お知らせ</h2>
 </div>
+<ul class="news-list">
+<li><time datetime="2026-12-18">2026.12.18</time><span class="tag">note</span><p>note記事「日々の生活と音楽」を更新しました。</p></li>
+</ul>
 </div>
 </section>
 
