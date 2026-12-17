@@ -1030,6 +1030,10 @@ html{scroll-behavior:auto}
 (function(){
 "use strict";
 
+document.querySelectorAll('#samples audio').forEach(function(player){
+  player.volume = 0.5;
+});
+
 /* --- star canvas --- */
 var canvas = document.getElementById('stars');
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
